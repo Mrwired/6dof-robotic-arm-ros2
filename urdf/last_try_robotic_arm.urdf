@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleaned ROS 2 Jazzy URDF for last_try_robotic_arm -->
+<robot name="last_try_robotic_arm">
+
+  <!-- Shared Materials -->
+  <material name="base_grey">
+    <color rgba="0.77647 0.75686 0.73725 1" />
+  </material>
+  <material name="arm_blue_white">
+    <color rgba="0.86667 0.9098 1 1" />
+  </material>
+  <material name="gripper_grey">
+    <color rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+  </material>
+
+  <!-- Base -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-2.5202E-14 -1.4211E-14 0.075059" rpy="0 0 0" />
+      <mass value="324.31" />
+      <inertia ixx="8.3439" ixy="-5.6083E-15" ixz="8.9501E-16" iyy="8.3439" iyz="-5.5121E-16" izz="15.37" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/base_link.STL" />
+      </geometry>
+      <material name="base_grey" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 1 & Link 1 -->
+  <link name="J1_link">
+    <inertial>
+      <origin xyz="0.037361 0.042745 0.2313" rpy="0 0 0" />
+      <mass value="50.126" />
+      <inertia ixx="1.3188" ixy="-0.14932" ixz="-0.14683" iyy="0.95695" iyz="-0.27582" izz="0.78896" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J1_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_1" type="continuous">
+    <origin xyz="0 0 0.08" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="J1_link" />
+    <axis xyz="0 0 -1" />
+    <limit effort="5000" velocity="1.5" />
+  </joint>
+
+  <!-- Joint 2 & Link 2 -->
+  <link name="J2_link">
+    <inertial>
+      <origin xyz="-0.094158 0.38604 -0.11833" rpy="0 0 0" />
+      <mass value="58.514" />
+      <inertia ixx="9.1279" ixy="2.1528" ixz="0.026893" iyy="0.80819" iyz="-0.11175" izz="9.7989" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J2_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_2" type="revolute">
+    <origin xyz="0.07895 0.12234 0.33787" rpy="1.5708 0 1.276" />
+    <parent link="J1_link" />
+    <child link="J2_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="5000" velocity="1.0" />
+  </joint>
+
+  <!-- Joint 3 & Link 3 -->
+  <link name="J3_link">
+    <inertial>
+      <origin xyz="-0.043554 0.22076 -0.0097702" rpy="0 0 0" />
+      <mass value="87.139" />
+      <inertia ixx="3.6585" ixy="-2.1197" ixz="-0.00070375" iyy="2.9302" iyz="0.0042402" izz="6.1773" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J3_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_3" type="revolute">
+    <origin xyz="-0.23639 0.97166 -0.01" rpy="0 0 0" />
+    <parent link="J2_link" />
+    <child link="J3_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="5000" velocity="1.0" />
+  </joint>
+
+  <!-- Joint 4 & Link 4 -->
+  <link name="J4_link">
+    <inertial>
+      <origin xyz="0.0003878 0.00046254 0.27552" rpy="0 0 0" />
+      <mass value="77.629" />
+      <inertia ixx="3.0425" ixy="0.44387" ixz="-0.00027303" iyy="3.1996" iyz="-0.00032474" izz="1.4573" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J4_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J4_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_4" type="continuous">
+    <origin xyz="0.36733 0.67164 -0.01" rpy="-1.5708 -1.3664 -0.81936" />
+    <parent link="J3_link" />
+    <child link="J4_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="2000" velocity="1.5" />
+  </joint>
+
+  <!-- Joint 5 & Link 5 -->
+  <link name="J5_link">
+    <inertial>
+      <origin xyz="0.0450316897840466 0.00977457238992407 0.0799999928021982" rpy="0 0 0" />
+      <mass value="7.73576910810497" />
+      <inertia ixx="0.0541597509152912" ixy="-0.00543951959141526" ixz="6.0267613573306E-09" iyy="0.0780390708709157" iyz="-1.44367567032899E-08" izz="0.0843675770499393" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J5_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_5" type="revolute">
+    <origin xyz="-0.061299 0.051405 0.519" rpy="1.5708 -0.32604 0.87296" />
+    <parent link="J4_link" />
+    <child link="J5_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="1500" velocity="1.5" />
+  </joint>
+
+  <!-- Joint 6 & Link 6 -->
+  <link name="J6_link">
+    <inertial>
+      <origin xyz="-5.40750771715892E-07 -9.22119511859165E-07 0.0858115862907258" rpy="0 0 0" />
+      <mass value="21.2317257653249" />
+      <inertia ixx="0.205507955738793" ixy="-0.0647258964686167" ixz="2.59691021960856E-06" iyy="0.187081908701438" iyz="2.7293104858531E-06" izz="0.224373918252173" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J6_link.STL" />
+      </geometry>
+      <material name="arm_blue_white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/J6_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_6" type="continuous">
+    <origin xyz="0.19056 0.041363 0.08" rpy="-1.5708 -1.3852 -1.3571" />
+    <parent link="J5_link" />
+    <child link="J6_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="1000" velocity="2.0" />
+  </joint>
+
+  <!-- Gripper Right Jaw (Active) -->
+  <link name="EEright_link">
+    <inertial>
+      <origin xyz="0.0149999999999983 0.050336806796822 0.203357441247939" rpy="0 0 0" />
+      <mass value="7.39446633212761" />
+      <inertia ixx="0.0449552784628049" ixy="6.04984812246911E-17" ixz="-1.56125112837913E-17" iyy="0.010620210638883" iyz="0.00572861387956238" izz="0.0429135973722942" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/EEright_link.STL" />
+      </geometry>
+      <material name="gripper_grey" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/EEright_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="EEright_joint" type="prismatic">
+    <origin xyz="-0.093533 -0.13068 0.1925" rpy="1.5708 0 2.4269" />
+    <parent link="J6_link" />
+    <child link="EEright_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0.05" effort="500" velocity="0.1" />
+  </joint>
+
+  <!-- Gripper Left Jaw (Mirrors Right Jaw) -->
+  <link name="EEleft_link">
+    <inertial>
+      <origin xyz="0.0149999999999975 0.0503368067968225 0.116642558752082" rpy="0 0 0" />
+      <mass value="7.3944663321276" />
+      <inertia ixx="0.0449552784628048" ixy="-3.42607886505419E-17" ixz="-1.73472347597681E-17" iyy="0.010620210638883" iyz="-0.00572861387956231" izz="0.0429135973722941" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/EEleft_link.STL" />
+      </geometry>
+      <material name="gripper_grey" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://last_try_robotic_arm/meshes/EEleft_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="EEleft_joint" type="prismatic">
+    <origin xyz="-0.093533 -0.13068 0.1925" rpy="1.5708 0 2.4269" />
+    <parent link="J6_link" />
+    <child link="EEleft_link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.05" effort="500" velocity="0.1" />
+    <mimic joint="EEright_joint" multiplier="1.0" offset="0.0" />
+  </joint>
+
+</robot>
