@@ -20,21 +20,21 @@ A 6-DOF industrial-scale robotic manipulator with a symmetric parallel-jaw prism
   <tr>
     <td width="50%">
       <strong>Static Structural (Equivalent Stress)</strong><br />
-      <img src="docs/ansys_static_stress.png" alt="Ansys Static Structural Stress" />
+      <img src="docs/modal_analysis_view.png" alt="Ansys Static Structural Stress" />
     </td>
     <td width="50%">
       <strong>Pre-Stressed Modal Analysis (Mode 1: 2.7443 Hz)</strong><br />
-      <img src="docs/modal_analysis_view.png" alt="Ansys Modal 2.7443 Hz" />
+      <img src="docs/equivqlent_stress-preview.png" alt="Ansys Modal 2.7443 Hz" />
     </td>
   </tr>
 </table>
 
-*Ansys FEA evaluating structural integrity under loaded payloads and identifying the 3.81 Hz fundamental frequency.*
+*Ansys FEA evaluating structural integrity under loaded payloads and identifying the 2.7443 Hz fundamental frequency.*
 
 ## Project Highlights
 
 - **CAD & Kinematics:** 9 single-body links and 8 joints (`base_link` root, 3 continuous wrist/base joints, 3 revolute arm joints, and 2 coupled prismatic gripper jaws) with a total modeled mass of **641.47 kg**.
-- **Structural & Modal Validation:** Static Structural and Pre-Stressed Modal analyses in Ansys Mechanical 2024 identifying a **3.81 Hz** loaded first natural frequency to inform future dynamic trajectory acceleration limits.
+- **Structural & Modal Validation:** Static Structural and Pre-Stressed Modal analyses in Ansys Mechanical 2024 identifying a **2.7443 Hz** loaded first natural frequency to inform future dynamic trajectory acceleration limits.
 - **Native ROS 2 Jazzy Package:** Rebuilt as an `ament_cmake` package (`last_try_robotic_arm`) with XML launch loading via `xacro`, `robot_state_publisher`, `joint_state_publisher_gui`, and RViz2.
 - **Verified Dynamics Data:** Parsed cleanly through `check_urdf`, with positive-definite inertia tensors passing triangle-inequality checks across all 9 links.
 
