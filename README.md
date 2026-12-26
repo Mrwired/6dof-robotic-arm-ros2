@@ -20,7 +20,7 @@ A 6-DOF industrial-scale robotic manipulator with a symmetric parallel-jaw prism
   <tr>
     <td width="50%">
       <strong>Static Structural (Equivalent Stress)</strong><br />
-      <img src="docs/ equivqlent_stress-preview.png" alt="Ansys Static Structural Stress" />
+      <img src="docs/equivqlent_stress-preview.png" alt="Ansys Static Structural Stress" />
     </td>
     <td width="50%">
       <strong>Pre-Stressed Modal Analysis (Mode 1: 2.7443 Hz)</strong><br />
