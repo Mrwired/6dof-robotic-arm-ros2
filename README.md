@@ -11,7 +11,7 @@ A 6-DOF industrial-scale robotic manipulator with a symmetric parallel-jaw prism
 ## Previews & Analysis
 
 ### ROS 2 RViz2 Kinematic Visualization
-![ROS 2 RViz2 Kinematic Visualization](docs/rviz2_preview.png)
+![ROS 2 RViz2 Kinematic Visualization](docs/Riviz_view.png)
 
 *6-DOF robotic manipulator and symmetric prismatic gripper articulated via `joint_state_publisher_gui` in RViz2.*
 
@@ -24,7 +24,7 @@ A 6-DOF industrial-scale robotic manipulator with a symmetric parallel-jaw prism
     </td>
     <td width="50%">
       <strong>Pre-Stressed Modal Analysis (Mode 1: 2.7443 Hz)</strong><br />
-      <img src="docs/ansys_modal_3.81hz.png" alt="Ansys Modal 3.81 Hz" />
+      <img src="docs/modal_analysis_view.png" alt="Ansys Modal 2.7443 Hz" />
     </td>
   </tr>
 </table>
@@ -96,7 +96,7 @@ base_link (root, 324.31 kg)
 ## Structural & Modal Analysis (Ansys Mechanical 2024)
 
 - Conducted **Static Structural** (stress and deformation under payload) and **Pre-Stressed Modal** analyses across the full arm assembly.
-- Identified a **3.81 Hz loaded first natural frequency**, establishing a lower structural bound to guide acceleration profiles once dynamic simulation is implemented.
+- Identified a **2.7443 Hz loaded first natural frequency**, establishing a lower structural bound to guide acceleration profiles once dynamic simulation is implemented.
 
 ## Repository Structure
 
