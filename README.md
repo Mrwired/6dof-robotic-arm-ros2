@@ -8,6 +8,29 @@
 
 A 6-DOF industrial-scale robotic manipulator with a symmetric parallel-jaw prismatic gripper, designed in SolidWorks, structurally evaluated in Ansys Mechanical 2024, and migrated from a legacy `sw2urdf` ROS 1 export into a native **ROS 2 Jazzy (`ament_cmake`)** visualization package for RViz2.
 
+## Previews & Analysis
+
+### ROS 2 RViz2 Kinematic Visualization
+![ROS 2 RViz2 Kinematic Visualization](docs/rviz2_preview.png)
+
+*6-DOF robotic manipulator and symmetric prismatic gripper articulated via `joint_state_publisher_gui` in RViz2.*
+
+### Ansys Mechanical 2024 Structural FEA
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Static Structural (Equivalent Stress)</strong><br />
+      <img src="docs/ansys_static_stress.png" alt="Ansys Static Structural Stress" />
+    </td>
+    <td width="50%">
+      <strong>Pre-Stressed Modal Analysis (Mode 1: 2.7443 Hz)</strong><br />
+      <img src="docs/ansys_modal_3.81hz.png" alt="Ansys Modal 3.81 Hz" />
+    </td>
+  </tr>
+</table>
+
+*Ansys FEA evaluating structural integrity under loaded payloads and identifying the 3.81 Hz fundamental frequency.*
+
 ## Project Highlights
 
 - **CAD & Kinematics:** 9 single-body links and 8 joints (`base_link` root, 3 continuous wrist/base joints, 3 revolute arm joints, and 2 coupled prismatic gripper jaws) with a total modeled mass of **641.47 kg**.
